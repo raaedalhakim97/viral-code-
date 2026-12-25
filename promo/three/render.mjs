@@ -11,6 +11,10 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
 const [sceneFile, outFile, w = '1080', h = '1920', fStart = '0', fEnd = ''] = process.argv.slice(2);
+// the preinstalled Chromium's version folder changes between containers: take whichever is there
+const PW = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
+const CHROME = fs.readdirSync(PW).filter((d) => /^chromium-\d+$/.test(d)).sort().reverse()
+  .flatMap((d) => ['chrome-linux64', 'chrome-linux'].map((s) => path.join(PW, d, s, 'chrome'))).find((f) => fs.existsSync(f));
 const STILLS = process.env.STILLS ? process.env.STILLS.split(',').map(Number) : null;   // seconds -> PNGs
 const W = +w, H = +h;
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -40,6 +44,7 @@ composer.setSize(W,H);
 composer.addPass(new RenderPass(s.scene, s.camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W,H), 0.5, s.bloomRadius ?? 0.4, s.bloomThreshold ?? 0.25);
 composer.addPass(bloom);
+if (s.bloomScale) bloom.setSize(W * s.bloomScale, H * s.bloomScale);   // the blur has no fine detail: half size is much faster
 composer.addPass(new OutputPass());
 window.__info = { fps: mod.FPS, duration: mod.DURATION };
 window.__frame = (t, png) => { s.update(t); if (s.bloom !== undefined) bloom.strength = s.bloom; composer.render();
@@ -60,7 +65,7 @@ const server = http.createServer((req, res) => {
 const port = server.address().port;
 
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: CHROME,
   args: ['--no-sandbox', '--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader',
          '--ignore-gpu-blocklist', '--enable-webgl'],
 });
