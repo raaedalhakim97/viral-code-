@@ -16,19 +16,19 @@ export const ROUNDS = [
 export const CLIMAX = 43.37;
 // narration: [film time, start and end in the recording, text]
 export const VOICE = [
-  [0.35, 0.04, 3.34, 'Two blocks. One wall. Count the hits.'],
-  [3.6, 4.28, 5.66, 'Equal weights...'], [7.0, 5.88, 6.46, '3.'],
-  [7.75, 7.56, 9.98, 'Now make one of them a hundred times heavier...'], [13.5, 10.44, 11.3, '31.'],
-  [14.75, 12.12, 13.3, 'Ten thousand times...'], [19.8, 13.94, 15.5, '314.'],
+  [0.31, 0, 3.34, 'Two blocks. One wall. Count the hits.'],
+  [3.75, 4.1, 5.66, 'Equal weights...'], [6.92, 5.8, 6.46, '3.'],
+  [7.59, 7.4, 9.98, 'Now make one of them a hundred times heavier...'], [13.5, 10.44, 11.3, '31.'],
+  [14.75, 12.12, 13.9, 'Ten thousand times...'], [19.8, 13.94, 15.5, '314.'],
   [22.25, 16.2, 17.2, 'A million...'], [29.5, 17.46, 19.85, '3,141.'],
-  [32.3, 20.6, 21.9, 'Do you see it yet?'], [34.3, 22.6, 24.1, 'A hundred million.'],
-  [43.5, 24.84, 28.05, '31,415.'], [46.9, 28.12, 30.0, 'Those are the digits of pi.'],
-  [49.7, 30.86, 32.5, 'But where is the circle?'],
+  [32.15, 20.45, 21.9, 'Do you see it yet?'], [34.1, 22.4, 24.1, 'A hundred million.'],
+  [43.5, 24.84, 27.99, '31,415.'], [46.77, 27.99, 30.0, 'Those are the digits of pi.'],
+  [49.54, 30.7, 32.5, 'But where is the circle?'],
   [52.5, 33.16, 37.4, 'Plot the two speeds against each other... and energy keeps them on a circle.'],
-  [57.3, 38.04, 40.8, 'Every hit cuts one more equal slice.'],
-  [62.0, 41.46, 45.2, 'So the blocks are just counting... how many slices fit.'],
-  [66.3, 45.48, 48.4, 'Pi was hiding in a circle you could not see.'],
-  [70.2, 49.24, 50.8, 'Now guess the next number.'],
+  [57.16, 37.9, 40.8, 'Every hit cuts one more equal slice.'],
+  [61.74, 41.2, 45.2, 'So the blocks are just counting... how many slices fit.'],
+  [66.12, 45.3, 48.4, 'Pi was hiding in a circle you could not see.'],
+  [69.96, 49, 50.8, 'Now guess the next number.'],
 ];
 export const CIRCLE = { flight: [49.4, 51.6], ring: [52.6, 55.6], hits: [57.2, 61.6], formula: [63.9, 65.6], end: 69.8 };
 

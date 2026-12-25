@@ -204,7 +204,9 @@ export async function buildAsync(THREE, W, H) {
 
   function update(t) {
     let r = 0; while (t >= ON[r + 1]) r++; const R = ROUNDS[r];
-    stage.visible = t < CIRCLE.flight[1]; sp.visible = stage.visible && t < CIRCLE.flight[0];
+    // the digits get the screen to themselves: the stage goes dark once the climax has been read (fog does not touch the lines)
+    const lit = 1 - ease((t - 46.1) / 0.6); if (lit < 1) stage.traverse((o) => { if (o.material && o.material.isLineMaterial) o.material.opacity = lit; });
+    stage.visible = lit > 0.003; sp.visible = stage.visible && t < CIRCLE.flight[0];
     let n = 0; if (t < CIRCLE.flight[0]) n = drawBlocks(t, r); else drawBlocks(CIRCLE.flight[0] - 0.01 + 0.3 * (t - CIRCLE.flight[0]), 4);
     if (t >= CIRCLE.flight[0]) drawSpace(t); else space.visible = false;
     // counter: on through every round, gone while the results or the pi reveal have the screen
