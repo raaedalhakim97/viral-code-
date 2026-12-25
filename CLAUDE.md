@@ -12,7 +12,10 @@ meant "5-second video").
 
 - **Free tools only.** They pay for Claude and nothing else: no paid APIs, credits or
   subscriptions. (`open-higgsfield` was ruled out for that reason: the studio is free but
-  every generation spends Higgsfield API credits.)
+  every generation spends Higgsfield API credits.) Exception they chose themselves: the
+  **ElevenLabs** connector for voice, soundtrack and effects. They have the Starter plan
+  (about 30,000 credits a month): check `account_get_usage` and use `estimate_only` first,
+  never upgrade or go over. A 74 s film's voice, music and effects cost about 1,100 credits.
 - **Plan before building.** Share the idea and script first; for music, write the
   arrangement and play it through the Play Sheet Music connector (ABC notation) or send
   a short MP3 sample before rendering; send preview stills before a long render.
@@ -43,6 +46,7 @@ meant "5-second video").
 | The Shape of Für Elise (theme, 62 s) | `scene_elise.js` | `music/elise/arrange.py`, `elise_audio.py` |
 | The Shape of Für Elise II (F major part + chord part, 55.7 s) | `scene_elise2.js` | `music/elise/arrange3.py`, `elise3_audio.py` (orchestra gain "musical") |
 | The Shape of Für Elise III (complete piece, 2:27, 30 fps) | `scene_elise3.js` | `music/elise/arrange4.py`, `elise4_audio.py` |
+| Two Blocks Count Pi (vertical, 74 s) | `scene_pi_blocks.js`, `pi_blocks_{math,timeline,check,dump}.mjs`, `run_pi_blocks.sh` | `music/pi_blocks/mix.py` + `eleven/*.mp3` |
 
 Für Elise notes come from the Breitkopf & Härtel 1888 edition (public domain; Mutopia
 Project LilyPond source). The score JSONs (`elise*_score.json`) drive both audio and
@@ -58,8 +62,8 @@ again:
 
 ```bash
 cd promo/three && npm install          # three@0.160.0, playwright-core (the hook does this)
-# Chromium is preinstalled; render.mjs pins /opt/pw-browsers/chromium-1194 (swiftshader
-# WebGL): if `ls /opt/pw-browsers` shows another version folder, update that path
+# Chromium is preinstalled; render.mjs finds it under /opt/pw-browsers (swiftshader WebGL)
+# pip install numpy scipy soundfile pillow matplotlib   (for the audio and formula scripts)
 node render.mjs scene_elise3.js out.mp4 1920 1080 0 300      # frames 0-299
 STILLS="5,40" node render.mjs scene_elise3.js stills 1920 1080  # PNG stills
 # instrument samples (CC0), sparse clone of the folders the audio scripts use:
@@ -77,6 +81,9 @@ Gotchas learned the hard way: VSCO names strings, horn and clarinet an octave lo
 "A2" sounds A3; harp is right); the upright piano's file index is MIDI 21 + 2·NNN;
 `pkill -f` patterns can kill your own shell (kill by PID); parallel 3-chunk renders,
 then `ffmpeg -f concat -c copy`; splice fixes with separate inputs, not two trims of one.
+
+ElevenLabs files: commit the mp3s (their links expire and regenerating costs credits); the
+v4 narration result includes word timings, so one take can be cut line by line onto the film.
 
 ### Commits
 

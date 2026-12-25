@@ -168,6 +168,26 @@ part plays the camera stays with its station; at every seam it lifts off, flies
 along the ring and lands on the next one, and at the end it rises over the ring
 to show all five. Rendered at 30 fps so the 2.5-minute film fits one ~30 MB file.
 
+## Two Blocks Count Pi
+
+A heavy block slides at a small one in front of a wall; with 1, 100, 10,000 ... kg against
+1 kg the elastic collisions number 3, 31, 314, 3,141, 31,415. `pi_blocks_check.mjs` counts
+them by brute force and compares with N = ceil(pi / atan(sqrt(m/M))) - 1 (Galperin, 2003).
+`pi_blocks_timeline.mjs` turns the exact motion into film time: real speed while hits are
+rare, slow motion where they crowd (the factor is on screen, up to 49,000x in round 5).
+The same hit times drive the picture and `music/pi_blocks/mix.py`, one sound per collision;
+only in round 5 does every 10th hit sound, or it would whine at thousands of hertz.
+
+The explanation: plot (heavy speed x sqrt(M), small speed). Energy keeps the point on a
+circle, and each hit extends the visited arc by 2 atan(sqrt(m/M)): 31 equal slices fit for
+100 kg and there is no room for a 32nd.
+
+```bash
+node pi_blocks_check.mjs && node pi_blocks_dump.mjs hits.json
+python3 music/pi_blocks/mix.py hits.json mix.wav && python3 music/part2/master.py mix.wav mix_m.wav
+./run_pi_blocks.sh out/        # out/video.mp4, 12 chunks, 4 at a time; then mux mix_m.wav
+```
+
 ## Music
 
 Original scores, so no licensing and no copyright claims.
