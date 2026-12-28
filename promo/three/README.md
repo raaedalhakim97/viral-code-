@@ -188,6 +188,29 @@ python3 music/pi_blocks/mix.py hits.json mix.wav && python3 music/part2/master.p
 ./run_pi_blocks.sh out/        # out/video.mp4, 12 chunks, 4 at a time; then mux mix_m.wav
 ```
 
+## The five trend shorts
+
+`trend_kit.mjs` holds what a vertical short needs (glowing points and lines, flash + smoke,
+HUD text kept inside TikTok's safe area, captions timed to the spoken words, camera rail), so
+a new short is one scene file plus one entry in `trend_timeline.mjs`. The timeline drives the
+picture and the sound. `trend_check.mjs` computes every number that is spoken or shown:
+
+- **sunflower**: 500 seeds at the golden angle; between seeds 260 and 445 every seed's nearest
+  neighbours are 34 and 55 places away (with 1,000 seeds the rim shows 55 and 89 instead).
+- **cards**: 52! has 68 digits; 8 billion people shuffling every second since the Big Bang
+  reach 4e-41 of it.
+- **moon**: 0.1 mm doubled 42 times is 439,805 km. The zoom is one world in metres; heights
+  are to scale, the stack's width is not (and the film says so).
+- **chaos**: 60,000 real random jumps; every point after the 20th lies in the Sierpinski
+  tetrahedron. The zoom reuses the same points squeezed toward a corner.
+- **primes**: prime p at distance p, angle p radians. 20 spirals (mod 44), 280 rays (mod 710).
+
+```bash
+node trend_check.mjs && node trend_check_timeline.mjs trend.json
+python3 music/trend/mix.py trend.json moon moon.wav && python3 music/part2/master.py moon.wav moon_m.wav
+./run_trend.sh moon moon_m.wav out/      # out/moon.mp4
+```
+
 ## Music
 
 Original scores, so no licensing and no copyright claims.

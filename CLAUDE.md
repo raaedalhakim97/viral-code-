@@ -15,7 +15,8 @@ meant "5-second video").
   every generation spends Higgsfield API credits.) Exception they chose themselves: the
   **ElevenLabs** connector for voice, soundtrack and effects. They have the Starter plan
   (about 30,000 credits a month): check `account_get_usage` and use `estimate_only` first,
-  never upgrade or go over. A 74 s film's voice, music and effects cost about 1,100 credits.
+  never upgrade or go over. A 74 s film's voice, music and effects cost about 1,100 credits;
+  a 38 s short about 540 (voice 220 + music 315; effects are synthesized for free).
 - **Plan before building.** Share the idea and script first; for music, write the
   arrangement and play it through the Play Sheet Music connector (ABC notation) or send
   a short MP3 sample before rendering; send preview stills before a long render.
@@ -47,6 +48,7 @@ meant "5-second video").
 | The Shape of Für Elise II (F major part + chord part, 55.7 s) | `scene_elise2.js` | `music/elise/arrange3.py`, `elise3_audio.py` (orchestra gain "musical") |
 | The Shape of Für Elise III (complete piece, 2:27, 30 fps) | `scene_elise3.js` | `music/elise/arrange4.py`, `elise4_audio.py` |
 | Two Blocks Count Pi (vertical, 74 s) | `scene_pi_blocks.js`, `pi_blocks_{math,timeline,check,dump}.mjs`, `run_pi_blocks.sh` | `music/pi_blocks/mix.py` + `eleven/*.mp3` |
+| Five trend shorts (vertical, 36-42 s): sunflower angle, 52! shuffle, paper to the Moon, chaos fractal, prime galaxy | `scene_trend_{sunflower,cards,moon,chaos,primes}.js`, `trend_{kit,math,timeline}.mjs`, `trend_check.mjs`, `trend_check_timeline.mjs`, `run_trend.sh` | `music/trend/mix.py` + `eleven/*.mp3` |
 
 Für Elise notes come from the Breitkopf & Härtel 1888 edition (public domain; Mutopia
 Project LilyPond source). The score JSONs (`elise*_score.json`) drive both audio and
