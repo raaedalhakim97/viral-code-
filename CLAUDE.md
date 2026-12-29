@@ -15,8 +15,10 @@ meant "5-second video").
   every generation spends Higgsfield API credits.) Exception they chose themselves: the
   **ElevenLabs** connector for voice, soundtrack and effects. They have the Starter plan
   (about 30,000 credits a month): check `account_get_usage` and use `estimate_only` first,
-  never upgrade or go over. A 74 s film's voice, music and effects cost about 1,100 credits;
-  a 38 s short about 540 (voice 220 + music 315; effects are synthesized for free).
+  never upgrade or go over. The `credit_costs` a generation returns are too low: the account balance
+  fell about twice as much (74 s film: quoted 1,092, balance fell 2,164; five shorts: quoted
+  2,684, balance fell 4,810, so about 960 each). Budget from `account_get_usage` before and
+  after. Short effects are synthesized for free in `music/trend/mix.py`.
 - **Plan before building.** Share the idea and script first; for music, write the
   arrangement and play it through the Play Sheet Music connector (ABC notation) or send
   a short MP3 sample before rendering; send preview stills before a long render.
